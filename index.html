@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm: Tổn Thương Lành Tính Cổ Tử Cung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            color: #1e3a8a; /* Dark blue text */
+        }
+
+        /* Watermark */
+        body::after {
+            content: "TEAMDRCAT";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 10vw;
+            font-weight: 800;
+            color: rgba(203, 213, 225, 0.4); /* Slate-300 with opacity */
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .quiz-container, .results-container {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0; /* Slate-200 border */
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            padding: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .question-card {
+            border: 1px solid #cbd5e1; /* Slate-300 */
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .option-label {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 0.75rem;
+            background-color: #f9fafb; /* Gray-50 */
+        }
+
+        .option-label:hover {
+            background-color: #e0f2fe; /* Sky-100 */
+            border-color: #38bdf8; /* Sky-400 */
+        }
+
+        input[type="radio"]:checked + .option-label {
+            background-color: #bfdbfe; /* Blue-200 */
+            border-color: #3b82f6; /* Blue-500 */
+            font-weight: 600;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+        }
+        
+        input[type="radio"] {
+            display: none;
+        }
+
+        .correct-answer {
+            background-color: #dcfce7 !important; /* Green-100 */
+            border-color: #22c55e !important; /* Green-500 */
+        }
+
+        .incorrect-answer {
+            background-color: #fee2e2 !important; /* Red-100 */
+            border-color: #ef4444 !important; /* Red-500 */
+        }
+        
+        .explanation {
+            background-color: #fefce8; /* Yellow-50 */
+            border-left: 4px solid #facc15; /* Yellow-400 */
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+            color: #713f12; /* amber-900 */
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: #2563eb; /* Blue-600 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8; /* Blue-700 */
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: #475569; /* Slate-600 */
+            color: white;
+             box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: #334155; /* Slate-700 */
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-6">
+            <h1 class="text-3xl sm:text-4xl font-bold text-blue-800 flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-500"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M12 12H8m4 4V8"/></svg>
+                ÔN TẬP CÙNG TEAMDRCAT
+            </h1>
+            <p class="text-slate-600 mt-2">Bài trắc nghiệm: Tổn thương lành tính ở Cổ tử cung</p>
+        </header>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="quiz-container">
+            <!-- Questions will be dynamically inserted here -->
+        </div>
+
+        <!-- Results Container -->
+        <div id="results-container" class="results-container hidden">
+             <div class="text-center mb-8">
+                <h2 id="score-text" class="text-3xl font-bold text-blue-800 mb-2"></h2>
+                <p id="score-feedback" class="text-lg text-slate-600"></p>
+            </div>
+            <div id="review-container">
+                <!-- Review questions will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div id="button-container" class="text-center mt-8 space-x-4">
+            <button id="submit-btn" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="m22 11.08-2.73-1.09-1.09-2.73L16 6l-2.27 1.27-1.09 2.73L11.56 12l1.09 2.73L15 16l2.18-1.27 1.09-2.73L20.44 12l-1.09-2.73L18.27 8zM12 2a10 10 0 1 1-6.32 17.68"/></svg>
+                Nộp bài
+            </button>
+            <button id="restart-btn" class="btn btn-secondary hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M21 21v-5h-5"/></svg>
+                Làm lại
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 mb-4">
+            <p class="font-bold text-slate-700">DỮ LIỆU ĐƯỢC BIÊN SOẠN VÀ TỔNG HỢP BỞI TEAMDRCAT</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            { question: "Hiện tượng biểu mô hóa có thể thực hiện theo cơ chế sau:", options: ["Biểu mô tuyến mọc chồm lên biểu mô lát.", "Các tế bào dự trữ của biểu mô tuyến biến thành mô bì lát.", "Sự tăng sinh nhiều lớp với nhiều tế bào trưởng thành già cỗi.", "Biểu mô lát biến thành mô bì trụ do tác dụng của estrogen.", "Tất cả các câu trên đều sai."], correctAnswer: "Các tế bào dự trữ của biểu mô tuyến biến thành mô bì lát.", explanation: "Đây là cơ chế chính của sự tái tạo biểu mô (biểu mô hóa) ở vùng chuyển tiếp cổ tử cung, nơi các tế bào dự trữ đa năng biệt hóa thành biểu mô lát để che phủ vùng lộ tuyến." },
+            { question: "Lộ tuyến tử cung không thường gặp ở nhóm người nào sau đây?", options: ["Phụ nữ trong khoảng tuổi sinh hoạt tình dục.", "Phụ nữ mang thai.", "Phụ nữ đang dùng thuốc viên tránh thai dạng phối hợp.", "Phụ nữ đang đặt vòng tránh thai.", "Phụ nữ sau tuổi mãn kinh."], correctAnswer: "Phụ nữ sau tuổi mãn kinh.", explanation: "Lộ tuyến là tình trạng sinh lý phụ thuộc vào nồng độ estrogen cao. Sau mãn kinh, nồng độ estrogen giảm mạnh, khiến vùng chuyển tiếp di chuyển vào trong kênh cổ tử cung, do đó lộ tuyến ít gặp." },
+            { question: "Triệu chứng thường gặp nhất của viêm lộ tuyến cổ TC là", options: ["Ra khí hư", "Đau", "Ngứa", "Chảy máu"], correctAnswer: "Ra khí hư", explanation: "Biểu mô tuyến của lộ tuyến tăng tiết dịch nhầy, khi bị viêm nhiễm sẽ gây ra triệu chứng ra khí hư nhiều, có thể có màu và mùi bất thường." },
+            { question: "Hình ảnh giải phẫu bệnh trong tổn thương lành tính cổ tử cung là:", options: ["Cấu trúc biểu mô bị đảo lộn.", "Cấu trúc tế bào bị đảo lộn.", "Hình thể tế bào bị thay đổi.", "Cấu trúc của biểu mô và tế bào không gây đảo lộn."], correctAnswer: "Cấu trúc của biểu mô và tế bào không gây đảo lộn.", explanation: "Đặc điểm của tổn thương lành tính là các tế bào và cấu trúc mô vẫn giữ được trật tự bình thường, không có sự phát triển hỗn loạn hay bất thường về hình thái nhân tế bào như trong tổn thương ác tính." },
+            { question: "Yếu tố tạo nên môi trường pH âm đạo là:", options: ["Do vi khuẩn Ecoli trong âm đạo.", "Do progesteron.", "Do nấm men trong môi trường âm đạo.", "Do trực khuẩn Doderlein trong môi trường âm đạo."], correctAnswer: "Do trực khuẩn Doderlein trong môi trường âm đạo.", explanation: "Trực khuẩn Doderlein chuyển hóa glycogen từ tế bào biểu mô âm đạo thành acid lactic, tạo ra môi trường pH acid (3.8-4.5), giúp ức chế sự phát triển của các vi khuẩn gây bệnh." },
+            { question: "Tổn thương lộ tuyến cổ tử cung nguyên nhân do, NGOẠI TRỪ :", options: ["Sang chấn do chửa đẻ.", "Sang chấn do nạo phá thai.", "Do bẩm sinh.", "Sau khi bị giang mai."], correctAnswer: "Sau khi bị giang mai.", explanation: "Giang mai gây ra săng (vết loét) ở cổ tử cung, là một bệnh lây truyền qua đường tình dục, không phải là nguyên nhân trực tiếp gây ra lộ tuyến, vốn liên quan nhiều đến nội tiết và sang chấn cơ học." },
+            { question: "Các câu sau về hình ảnh tái tạo của lộ tuyến đều đúng, NGOẠI TRỪ:", options: ["Cửa tuyến.", "Đảo tuyến.", "Nang Naboth.", "Vết trắng."], correctAnswer: "Vết trắng.", explanation: "Cửa tuyến, đảo tuyến, nang Naboth là các hình ảnh của quá trình biểu mô hóa tái tạo lộ tuyến. Vết trắng là một tổn thương bất thường cần được sinh thiết để loại trừ nghịch sản hoặc ung thư." },
+            { question: "Các tổn thương nghi ngờ của cổ tử cung khi soi cổ tử cung, NGOẠI TRỪ:", options: ["Vết trắng.", "Lát đá.", "Chấm đáy", "Cửa tuyến, đảo tuyến", "Mạch máu bất thường."], correctAnswer: "Cửa tuyến, đảo tuyến", explanation: "Vết trắng, lát đá, chấm đáy, mạch máu bất thường là các dấu hiệu nghi ngờ ác tính khi soi cổ tử cung. Cửa tuyến và đảo tuyến là hình ảnh của quá trình tái tạo lành tính." },
+            { question: "Các phương pháp diệt tuyến trong điều trị lộ tuyến cổ tử cung, NGOẠI TRỪ:", options: ["Đốt điện.", "Đốt lạnh.", "Đốt Laser", "Đặt thuốc kéo dài"], correctAnswer: "Đặt thuốc kéo dài", explanation: "Đốt điện, lạnh, laser là các phương pháp vật lý nhằm phá hủy lớp biểu mô tuyến. Đặt thuốc (thường là kháng sinh, chống viêm) chỉ điều trị tình trạng viêm nhiễm kèm theo chứ không 'diệt' được tuyến." },
+            { question: "Không làm Pap's mear khi. NGOẠI TRỪ:", options: ["Gần đến ngày hành kinh", "Có đặt thuốc trong âm đạo", "Viêm nhiễm âm đạo, cổ tử cung", "Trong khi đang có thai"], correctAnswer: "Viêm nhiễm âm đạo, cổ tử cung", explanation: "Pap smear nên được trì hoãn khi có kinh nguyệt hoặc đang đặt thuốc âm đạo. Trong trường hợp viêm nhiễm, cần điều trị viêm trước để có kết quả chính xác nhất, tuy nhiên nó không phải là chống chỉ định tuyệt đối." },
+            { question: "Mục đích của soi cổ tử cung và pap's mear để:", options: ["Chẩn đoán ung thư nội mạc TC sớm", "Chẩn đoán và phát hiện sớm ung thư cổ tử cung", "Giúp phát hiện sớm ung thư buồng trứng", "Giúp phát hiện viêm cổ tử cung lộ tuyến"], correctAnswer: "Chẩn đoán và phát hiện sớm ung thư cổ tử cung", explanation: "Đây là mục đích chính và quan trọng nhất của bộ đôi xét nghiệm này. Pap smear giúp phát hiện tế bào bất thường, và soi cổ tử cung giúp quan sát trực tiếp tổn thương, định hướng sinh thiết để chẩn đoán xác định." },
+            { question: "pH ở kênh cổ tử cung bình thường:", options: ["3,8 - 4,2", "5,5 - 6", "6,5 - 7", "7,0 - 7,5"], correctAnswer: "7,0 - 7,5", explanation: "Môi trường trong kênh cổ tử cung có tính kiềm nhẹ, trái ngược với môi trường acid của âm đạo. Sự khác biệt pH này tạo ra một hàng rào sinh lý quan trọng." },
+            { question: "Lứa tuổi có nguy cơ cao bị nghịch sản cổ tử cung", options: ["16 - 30", "20 - 40", "40 - 50 tuổi", "50 - 60"], correctAnswer: "20 - 40", explanation: "Đây là độ tuổi hoạt động tình dục mạnh mẽ nhất, làm tăng nguy cơ nhiễm HPV - yếu tố nguy cơ hàng đầu gây nghịch sản và ung thư cổ tử cung." },
+            { question: "Chỉ định của soi cổ tử cung khi:", options: ["Chẩn đoán các tổn thương lành tính của cổ tử cung", "Theo dõi định kỳ các thương tổn ở cổ tử cung", "Pap ' Smear bất thường", "Tìm vùng tổn thương nghi ngờ để sinh thiết"], correctAnswer: "Pap ' Smear bất thường", explanation: "Khi kết quả Pap smear cho thấy có tế bào bất thường, soi cổ tử cung là bước tiếp theo cần thiết để xác định vị trí, mức độ tổn thương và hướng dẫn sinh thiết chính xác." },
+            { question: "Điều trị tốt nhất viêm lộ tuyến cổ tử cung là:", options: ["Đốt cổ tử cung", "Rửa âm đạo với dung dịch Betadine", "Bôi âm đạo, cổ tử cung với kem Estrogen", "Bôi âm đạo, cổ tử cung với kem progesteron"], correctAnswer: "Đốt cổ tử cung", explanation: "Đối với viêm lộ tuyến rộng, tái phát nhiều lần, các phương pháp diệt tuyến như đốt là phương pháp điều trị triệt để, giúp phá hủy lớp biểu mô tuyến và tạo điều kiện cho biểu mô lát tái tạo." },
+            { question: "Chọn câu SAI khi nói về lợi ích của soi cổ tử cung trong chẩn đoán:", options: ["Chủ yếu là phát hiện lộ tuyến cổ tử cung", "Thấy những tổn thương bất thường như vết trắng, lát đá, chấm đáy", "Định hướng cho sinh thiết cổ tử cung", "Chẩn đoán sớm và chắc chắn ung thư cổ tử cung"], correctAnswer: "Chẩn đoán sớm và chắc chắn ung thư cổ tử cung", explanation: "Soi cổ tử cung chỉ giúp phát hiện, quan sát và định hướng sinh thiết vùng nghi ngờ. Chẩn đoán chắc chắn ung thư phải dựa vào kết quả giải phẫu bệnh (sinh thiết)." },
+            { question: "Mục đích của sinh thiết cổ tử cung sau đây đều đúng, NGOẠI TRỪ:", options: ["Giúp chẩn đoán vi thể về mặt tế bào học", "Chẩn đoán sớm ung thư cổ tử cung", "Có thể yên tâm để đốt cổ tử cung điều trị viêm lộ tuyến", "Giúp chẩn đoán sớm ung thư thân tử cung"], correctAnswer: "Giúp chẩn đoán sớm ung thư thân tử cung", explanation: "Sinh thiết cổ tử cung là lấy mẫu mô ở cổ tử cung. Nó không thể chẩn đoán được ung thư thân tử cung, vốn nằm ở vị trí cao hơn bên trong buồng tử cung." },
+            { question: "Chọn câu SAI trong những câu sau đây về tổn thương lành tính cổ tử cung.", options: ["Có thể là tiền đề cho sự phát triển thành ung thư cổ tử cung", "Có thể gây vô sinh", "Lộ tuyến là một tình trạng bệnh lý không thể tự khỏi", "Có thể diễn biến thành mạn tính"], correctAnswer: "Lộ tuyến là một tình trạng bệnh lý không thể tự khỏi", explanation: "Lộ tuyến cổ tử cung là một tình trạng sinh lý và có thể tự khỏi, đặc biệt là sau khi sinh hoặc sau mãn kinh khi nồng độ estrogen thay đổi, vùng chuyển tiếp di chuyển vào trong." },
+            { question: "Điều trị lộ tuyến cổ tử cung trị gồm các cách sau, NGOẠI TRỪ:", options: ["Khoét chóp cổ tử cung.", "Đặt thuốc tại chỗ.", "Dùng kháng sinh toàn thân.", "Đốt cổ tử cung (đốt điện, đốt hoá chất, áp lạnh...)."], correctAnswer: "Khoét chóp cổ tử cung.", explanation: "Khoét chóp là thủ thuật cắt bỏ một phần mô hình nón ở cổ tử cung, thường được chỉ định để chẩn đoán và điều trị các tổn thương tiền ung thư (nghịch sản), không phải để điều trị lộ tuyến đơn thuần." },
+            { question: "Soi cổ tử cung được tiến hành qua các giai đoạn sau đây,NGOẠI TRỪ:", options: ["Soi không chuẩn bị", "Soi sau khi bôi axid axetic", "Soi sau khi bôi lugol 3%", "Soi sau khi bôi betadin"], correctAnswer: "Soi sau khi bôi betadin", explanation: "Quy trình soi cổ tử cung chuẩn bao gồm soi không chuẩn bị, soi với acid acetic, và soi với Lugol (nghiệm pháp Schiller). Betadin là chất sát khuẩn, không được dùng trong quy trình này." },
+            { question: "Lộ tuyến cổ tử cung thường ít gặp ở lứa tuổi nào:", options: ["Sau tuổi dậy thì", "Trong tuổi sinh đẻ", "Sau tuổi mãn kinh", "Trong thời gian mang thai"], correctAnswer: "Sau tuổi mãn kinh", explanation: "Lộ tuyến phụ thuộc estrogen. Sau mãn kinh, nồng độ estrogen giảm mạnh nên lộ tuyến rất hiếm gặp, vùng chuyển tiếp có xu hướng đi vào trong kênh cổ tử cung." },
+            { question: "Điều trị tốt nhất cho tình trạng viêm cổ tử cung mãn là:", options: ["Đốt cổ tử cung", "Rửa âm đạo với nước giấm hàng ngày", "Mổ cắt tử cung toàn phần", "Khoét chóp cổ tử cung ."], correctAnswer: "Đốt cổ tử cung", explanation: "Viêm cổ tử cung mạn tính thường đi kèm với lộ tuyến. Điều trị diệt tuyến bằng cách đốt sẽ loại bỏ mô bị viêm và tạo điều kiện cho biểu mô lành tái tạo, giải quyết triệt để vấn đề." },
+            { question: "Tất cả những câu sau đây về nang naboth đều đúng, NGOẠI TRỪ:", options: ["Có thể là hậu quả của hiện tượng lành sẹo lộ tuyến cổ tử cung", "Là sang thương vi thể, chỉ nhìn thấy được khi soi cổ tử cung", "Có thể là hậu quả của sự lành sẹo lóet cổ tử cung trước đó.", "Là một sang thương hòan toàn lành tính."], correctAnswer: "Là sang thương vi thể, chỉ nhìn thấy được khi soi cổ tử cung", explanation: "Nang Naboth là các nang nhỏ, chứa dịch nhầy, hình thành do các tuyến bị biểu mô lát che phủ. Chúng thường có thể nhìn thấy bằng mắt thường khi khám phụ khoa, không nhất thiết phải dùng máy soi." },
+            { question: "Đốt cổ tử cung có chỉ định để điều trị tổn thương nào sau đây:", options: ["Lộ tuyến diện rộng", "Săng giang mai", "Polype cổ trong cổ tử cung", "Tăng tiết, huyết trắng nhiều."], correctAnswer: "Lộ tuyến diện rộng", explanation: "Đốt cổ tử cung là phương pháp diệt tuyến, được chỉ định cho các trường hợp lộ tuyến rộng, gây nhiều triệu chứng (khí hư, chảy máu) và tái phát nhiều lần sau điều trị nội khoa." },
+            { question: "Những câu sau đây về lộ tuyến cổ tử cung đều đúng, NGOẠI TRỪ:", options: ["Vùng lộ tuyến không bắt màu lugol", "Một yếu tố nguyên nhân là do sự thay đổi pH âm đạo", "Là khi lớp biểu mô tuyến của cổ trong mọc lan ra cổ ngoài", "Tất cả các trường hợp lộ tuyến đều phải được điều trị"], correctAnswer: "Tất cả các trường hợp lộ tuyến đều phải được điều trị", explanation: "Lộ tuyến là một tình trạng sinh lý. Chỉ những trường hợp lộ tuyến gây triệu chứng phiền toái (ra nhiều khí hư, chảy máu sau giao hợp) hoặc có viêm nhiễm kèm theo mới cần điều trị." },
+            { question: "Triệu chứng hay gặp của các tổn thương cổ tử cung là:", options: ["Ra khí hư", "Ra máu", "Đau bụng", "Rối loạn kinh nguyệt"], correctAnswer: "Ra khí hư", explanation: "Hầu hết các tổn thương ở cổ tử cung, dù là viêm, lộ tuyến hay polyp, đều có thể làm thay đổi sự tiết dịch của cổ tử cung, dẫn đến triệu chứng phổ biến là ra khí hư bất thường." },
+            { question: "Loại tổn thương lành tính nào ở cổ TC vẫn cần theo dõi cẩn thận ?", options: ["Cửa tuyến / Đảo tuyến cổ TC", "Viêm lộ tuyến rộng cổ TC", "Nang Naboth cổ TC", "Tổn thương nghịch sản cổ TC"], correctAnswer: "Tổn thương nghịch sản cổ TC", explanation: "Nghịch sản là tổn thương tiền ung thư, có nguy cơ tiến triển thành ung thư xâm lấn. Do đó, nó cần được theo dõi và điều trị rất cẩn thận, không được xem là tổn thương lành tính thông thường." },
+            { question: "Viêm lộ tuyến cổ TC kéo dài, cách điều trị tốt nhất là:", options: ["Rửa âm đạo với dung dịch betadine hàng ngày", "Đốt các tổn thương lộ tuyến cổ TC và đặt kháng sinh chống viêm", "Rửa âm đạo và đặt thuốc kháng sinh chống viêm", "Rửa âm đạo - CTC và đặt thuốc kháng sinh chống viêm có estrogen"], correctAnswer: "Đốt các tổn thương lộ tuyến cổ TC và đặt kháng sinh chống viêm", explanation: "Đây là phương pháp điều trị kết hợp toàn diện: Đốt để diệt tuyến (giải quyết gốc rễ của lộ tuyến) và dùng kháng sinh để điều trị tình trạng viêm nhiễm đi kèm, mang lại hiệu quả cao." },
+            { question: "Lộ tuyến cổ tử cung có các triệu chứng sau, NGOẠI TRỪ :", options: ["Viêm loét gây chợt lớp biểu mô lát của cổ tử cung.", "Làm lộ vùng tuyến buồng cổ tử cung.", "Các tuyến của cổ tử cung lộ ra ngoài như chùm nho.", "Soi cổ tử cung thấy hình ảnh chấm đáy, lát đá."], correctAnswer: "Soi cổ tử cung thấy hình ảnh chấm đáy, lát đá.", explanation: "Chấm đáy, lát đá là những hình ảnh bất thường, nghi ngờ nghịch sản hoặc ung thư khi soi cổ tử cung, không phải là triệu chứng hay hình ảnh của lộ tuyến đơn thuần." },
+            { question: "Đây không phải là dấu hiệu của nghịch sản cổ tử cung:", options: ["Cổ tử cung mất độ bóng, nhẵn.", "Có những nốt sùi rõ nổi lên trên bề mặt", "Soi cổ tử cung có thể thấy hình ảnh lát đá, chấm đáy, vết trắng.", "Test lugol bắt màu nâu sẫm."], correctAnswer: "Test lugol bắt màu nâu sẫm.", explanation: "Tế bào biểu mô lát bình thường chứa nhiều glycogen nên sẽ bắt màu nâu sẫm với Lugol. Tế bào nghịch sản có ít hoặc không có glycogen nên sẽ không bắt màu hoặc bắt màu vàng nhạt (test Lugol âm tính)." },
+            { question: "Yếu tố thuận lợi gây tổn thương nghịch sản cổ tử cung là:", options: ["Quan hệ tình dục", "Rối loạn nội tiết", "Sang chấn sản khoa", "do HPV"], correctAnswer: "do HPV", explanation: "Nhiễm Human Papillomavirus (HPV), đặc biệt là các type nguy cơ cao (như 16, 18), là nguyên nhân chính gây ra hơn 99% các trường hợp nghịch sản và ung thư cổ tử cung." },
+            { question: "Về Polype cổ tử cung, điều nào sau đây đúng:", options: ["Quan sát bằng mắt thường, màu tái nhạt hơn so với niêm mạc cổ ngoài.", "Tỷ lệ biến thành ung thư cao", "Có thể hoàn tòan không có triệu chứng, chỉ phát hiện tình cờ", "Cấu tạo bởi các tế bào lát tầng, bao quanh bởi mô đệm và tổ chức liên kết"], correctAnswer: "Có thể hoàn tòan không có triệu chứng, chỉ phát hiện tình cờ", explanation: "Nhiều trường hợp polyp cổ tử cung có kích thước nhỏ và không gây ra triệu chứng gì, chúng thường được phát hiện tình cờ khi đi khám phụ khoa định kỳ." },
+            { question: "Về giải phẫu và mô học của cổ tử cung, chọn câu đúng nhất:", options: ["Tình trạng nội tiết trong cơ thể không ảnh hưởng gì đến hình ảnh cổ tử cung bình thường.", "Tình trạng lộ tuyến là khi chỗ tiếp giáp mô học nằm phía ngoài lỗ cổ tử cung giải phẫu", "Ở phụ nữ đang dùng thuốc ngừa thai loại phối hợp, hình ảnh và cấu trúc cổ tử cung giống như người đã mãn kinh.", "Lộ tuyến cổ tử cung là hình ảnh tái tạo cổ tử cung sau một tổn thương của biểu mô lát ở cổ ngoài"], correctAnswer: "Tình trạng lộ tuyến là khi chỗ tiếp giáp mô học nằm phía ngoài lỗ cổ tử cung giải phẫu", explanation: "Đây là định nghĩa chính xác của lộ tuyến. 'Chỗ tiếp giáp mô học' (ranh giới giữa biểu mô lát và biểu mô tuyến) bình thường nằm trong kênh cổ tử cung. Khi nó di chuyển ra ngoài lỗ ngoài, ta có hình ảnh lộ tuyến." },
+            { question: "Trong các tổn thương lành tính của cổ tử cung, tổn thương nào sau đây dễ lầm với ung thư cổ tử cung nhất:", options: ["Polype cổ ngoài.", "Lộ tuyến cổ tử cung", "Lao cổ tử cung", "Lạc nội mạc tử cung"], correctAnswer: "Lao cổ tử cung", explanation: "Lao cổ tử cung có thể tạo ra các tổn thương loét, sùi, dễ chảy máu, có hình ảnh đại thể rất giống với ung thư cổ tử cung, gây khó khăn trong chẩn đoán phân biệt nếu chỉ dựa vào khám lâm sàng." },
+            { question: "Lộ tuyến cổ tử cung nặng không gây biến chứng này:", options: ["Rối loạn kinh nguyệt", "Ra máu sau giao hợp", "Có thể gây vô sinh.", "Tăng tiết nhiều chất nhờn, trong."], correctAnswer: "Rối loạn kinh nguyệt", explanation: "Rối loạn kinh nguyệt thường liên quan đến các vấn đề nội tiết của trục hạ đồi - tuyến yên - buồng trứng hoặc bệnh lý tại buồng trứng, nội mạc tử cung. Lộ tuyến là tổn thương tại chỗ ở cổ tử cung, không ảnh hưởng trực tiếp đến chu kỳ kinh nguyệt." }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const reviewContainer = document.getElementById('review-container');
+        const scoreText = document.getElementById('score-text');
+        const scoreFeedback = document.getElementById('score-feedback');
+        const submitBtn = document.getElementById('submit-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        let shuffledQuestions = [];
+        let userAnswers = {};
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function buildQuiz() {
+            shuffledQuestions = [...quizData];
+            shuffleArray(shuffledQuestions);
+            quizContainer.innerHTML = '';
+            userAnswers = {};
+
+            shuffledQuestions.forEach((currentQuestion, questionNumber) => {
+                const options = currentQuestion.options.map((option, index) =>
+                    `<div class="relative">
+                        <input type="radio" id="q${questionNumber}_o${index}" name="question${questionNumber}" value="${option}">
+                        <label for="q${questionNumber}_o${index}" class="option-label">${option}</label>
+                    </div>`
+                ).join('');
+
+                const questionElement = document.createElement('div');
+                questionElement.classList.add('question-card');
+                questionElement.innerHTML = `
+                    <p class="font-semibold text-lg mb-4">Câu ${questionNumber + 1}: ${currentQuestion.question}</p>
+                    <div class="options">${options}</div>
+                `;
+                quizContainer.appendChild(questionElement);
+            });
+        }
+        
+        function getFeedback(score, total) {
+            const percentage = (score / total) * 100;
+            if (percentage >= 90) return "Xuất sắc! Kiến thức của bạn rất vững chắc.";
+            if (percentage >= 70) return "Rất tốt! Bạn đã nắm được hầu hết các kiến thức quan trọng.";
+            if (percentage >= 50) return "Khá tốt! Hãy ôn tập thêm một chút để hoàn thiện nhé.";
+            return "Cần cố gắng hơn! Hãy xem lại các câu trả lời để củng cố kiến thức.";
+        }
+
+        function showResults() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            let score = 0;
+            reviewContainer.innerHTML = '';
+
+            shuffledQuestions.forEach((currentQuestion, questionNumber) => {
+                const answerContainer = quizContainer.querySelectorAll('.options')[questionNumber];
+                const selectedOption = answerContainer.querySelector(`input[name="question${questionNumber}"]:checked`);
+                const userAnswer = selectedOption ? selectedOption.value : null;
+                userAnswers[questionNumber] = userAnswer;
+
+                const isCorrect = userAnswer === currentQuestion.correctAnswer;
+                if (isCorrect) {
+                    score++;
+                }
+
+                // Build review card
+                const reviewOptions = currentQuestion.options.map(option => {
+                    let optionClass = '';
+                    if (option === currentQuestion.correctAnswer) {
+                        optionClass = 'correct-answer';
+                    } else if (option === userAnswer) {
+                        optionClass = 'incorrect-answer';
+                    }
+                    
+                    const checkedAttribute = option === userAnswer ? 'checked' : 'disabled';
+                    
+                    return `
+                        <div class="relative">
+                            <input type="radio" ${checkedAttribute}>
+                            <label class="option-label ${optionClass}">${option}</label>
+                        </div>`;
+                }).join('');
+
+                const reviewCard = document.createElement('div');
+                reviewCard.classList.add('question-card', 'mb-6');
+                reviewCard.innerHTML = `
+                    <p class="font-semibold text-lg mb-4">Câu ${questionNumber + 1}: ${currentQuestion.question}</p>
+                    <div class="options">${reviewOptions}</div>
+                    <div class="explanation">
+                        <p><strong>Đáp án đúng:</strong> ${currentQuestion.correctAnswer}</p>
+                        <p class="mt-2 text-sm">${currentQuestion.explanation}</p>
+                    </div>
+                `;
+                reviewContainer.appendChild(reviewCard);
+            });
+
+            scoreText.innerText = `Bạn đã trả lời đúng ${score} trên ${shuffledQuestions.length} câu`;
+            scoreFeedback.innerText = getFeedback(score, shuffledQuestions.length);
+            
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+            restartBtn.classList.remove('hidden');
+        }
+
+        submitBtn.addEventListener('click', showResults);
+
+        restartBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            resultsContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            submitBtn.classList.remove('hidden');
+            restartBtn.classList.add('hidden');
+            buildQuiz();
+        });
+
+        // Initial build
+        buildQuiz();
+    </script>
+</body>
+</html>
+
